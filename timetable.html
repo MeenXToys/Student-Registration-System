@@ -7,19 +7,36 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .timetable-content {
-            padding: 20px;
+            padding: 16px;
+            text-align: center;
+            width: 900px;
+            align-content: center;
+            align-items: center;
+            margin-left: 130px;
         }
         .search-bar {
             margin: 20px auto;
             text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
-        .search-bar input {
+        .search-bar select {
             padding: 10px 20px;
             border-radius: 50px;
             border: none;
-            width: 300px;
+            width: 180px;
             background-color: #333;
             color: white;
+            margin-right: 10px;
+        }
+        .search-bar button {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            background-color: grey;
+            color: white;
+            cursor: pointer;
         }
         .timetable-image {
             max-width: 100%;
@@ -34,16 +51,50 @@
         }
         .timetable-buttons .btn {
             margin: 0 10px;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: white;
+        }
+        .btn-primary {
+            background-color: #007bff;
+        }
+        .btn-secondary {
+            background-color: #28a745; /* green for save */
         }
     </style>
+    <script>
+        function showTimetable() {
+            const semester = document.getElementById("semesterSelect").value;
+            const classSelect = document.getElementById("classSelect").value;
+            const numClass = document.getElementById("numClassSelect").value;
+            const timetableImg = document.getElementById("timetableImage");
+
+            if (semester === "" || classSelect === "" || numClass === "") {
+                alert("Please select Semester, Class and No. Class first.");
+                return;
+            }
+
+            // Contoh nama file: Sem2_DCBS1.jpg
+            timetableImg.src = "img/" + semester + "_" + classSelect + numClass + ".jpg";
+        }
+
+        function saveImage() {
+            const timetableImg = document.getElementById("timetableImage");
+            const link = document.createElement("a");
+            link.href = timetableImg.src;
+            link.download = "timetable.jpg"; // nama file bila download
+            link.click();
+        }
+    </script>
 </head>
 <body>
     <div class="navbar">
         <div class="logo">GMI</div>
         <div class="nav-links">
-            <a href="index.html">Main Menu</a>
-            <a href="#">Edit Profile</a>
-            <a href="#">Link</a>
+            <a href="dashboard.html">Main Menu</a>
+            <a href="editprofile.html">Edit Profile</a>
+            <a href="timetable.html">Timetable</a>
             <a href="index.html">Log Out</a>
             <a href="#" class="contact-button">Contact Us</a>
         </div>
@@ -51,14 +102,52 @@
     <div class="container">
         <h1>TIMETABLE</h1>
         <div class="search-bar">
-            <input type="text" placeholder="Search by Class">
+            <!-- Dropdown Semester -->
+            <select id="semesterSelect">
+                <option value="">-- Select Semester --</option>
+                <option value="Sem1">Semester 1</option>
+                <option value="Sem2">Semester 2</option>
+                <option value="Sem3">Semester 3</option>
+                <option value="Sem4">Semester 4</option>
+                <option value="Sem5">Semester 5</option>
+                <option value="Sem6">Semester 6</option>
+            </select>
+
+            <!-- Dropdown Class -->
+            <select id="classSelect">
+                <option value="">-- Select Class --</option>
+                <option value="DCBS">DCBS</option>
+                <option value="DSWE">DSWE</option>
+                <option value="DCRM">DCRM</option>
+                <option value="DMCN">DMCN</option>
+                <option value="DPMD">DPMD</option>
+                <option value="DMTM">DMTM</option>
+                <option value="DMEC">DMEC</option>
+                <option value="DPIC">DPIC</option>
+                <option value="DMTE">DMTE</option>
+                <option value="DEIT">DEIT</option>
+                <option value="DMMT">DMMT</option>
+            </select>
+
+            <!-- Dropdown No. Class -->
+            <select id="numClassSelect">
+                <option value="">-- No. Class --</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+            </select>
+
+            <button onclick="showTimetable()">Search</button>
         </div>
         <div class="timetable-content">
-            <img src="images/5.jpg" alt="Timetable" class="timetable-image">
+            <img id="timetableImage" src="img/timetable.png" alt="Timetable" class="timetable-image">
         </div>
         <div class="timetable-buttons">
-            <a href="index.html" class="btn btn-primary">MAIN MENU</a>
-            <a href="index.html" class="btn btn-secondary">QUIT</a>
+            <a href="dashboard.html" class="btn btn-primary">MAIN MENU</a>
+            <a href="#" onclick="saveImage()" class="btn btn-secondary">SAVE IMAGE</a>
         </div>
     </div>
 </body>

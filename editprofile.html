@@ -182,12 +182,13 @@
   
   <div class="right-section">
     <div class="navbar">
-      <div class="nav-links">
-        <a href="index.html">Main Menu</a>
-        <a href="registration.html">Register</a>
-        <a href="login.html">Log In</a>
-        <a href="#" class="contact-button">Contact Us</a>
-      </div>
+        <div class="nav-links">
+            <a href="dashboard.html">Main Menu</a>
+            <a href="editprofile.html">Edit Profile</a>
+            <a href="timetable.html">Timetable</a>
+            <a href="index.html">Log Out</a>
+            <a href="#" class="contact-button">Contact Us</a>
+        </div>
     </div>
 
     <div class="profile-form">
@@ -196,36 +197,77 @@
         <!-- Row 1 -->
         <div class="form-row">
           <div class="form-group">
-            <label for="name">Full Name:</label>
-            <input type="text" id="name" name="name" placeholder="Enter full name" required>
+            <label for="email">E-Mail:</label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" required>
           </div>
           <div class="form-group">
-            <label for="student-id">Student ID:</label>
-            <input type="text" id="student-id" name="student-id" placeholder="Enter student ID" required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Enter new password">
           </div>
         </div>
 
         <!-- Row 2 -->
         <div class="form-row">
           <div class="form-group">
-            <label for="email">E-Mail:</label>
-            <input type="email" id="email" name="email" placeholder="example@email.com" required>
+            <label for="student-id">Student ID:</label>
+            <input type="text" id="student-id" name="student-id" placeholder="Enter student ID" required>
           </div>
           <div class="form-group">
-            <label for="phone">Phone Number:</label>
-            <input type="tel" id="phone" name="phone" placeholder="e.g. 012-3456789" required>
+            <label for="semester">Semester</label>
+            <select id="semester" name="semester">
+              <option value="" disabled selected>-- Select Semester --</option>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+            </select>
           </div>
         </div>
 
         <!-- Row 3 -->
         <div class="form-row">
           <div class="form-group">
-            <label for="password">New Password:</label>
-            <input type="password" id="password" name="password" placeholder="Enter new password">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter full name" required>
           </div>
           <div class="form-group">
-            <label for="confirm-password">Confirm Password:</label>
-            <input type="password" id="confirm-password" name="confirm-password" placeholder="Re-enter password">
+            <label for="department">Department:</label>
+            <select id="department" name="department" onchange="updateCourses()" required>
+              <option value="" disabled selected>-- Select Department --</option>
+              <option value="EED">EED – Electrical Engineering Dept.</option>
+              <option value="MED">MED – Mechanical Engineering Dept.</option>
+              <option value="CID">CID – Computer and Information Dept.</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ic">IC Number:</label>
+            <input type="text" id="ic" name="ic" placeholder="with dash '-' " required>
+          </div>
+          <div class="form-group">
+            <label for="course">Course:</label>
+            <select id="course" name="course" onchange="updateClasses()" required>
+              <option value="" disabled selected>-- Select Course --</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 5 -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. 012-3456789" required>
+          </div>
+          <div class="form-group">
+            <label for="class">Class:</label>
+            <select id="class" name="class" required>
+              <option value="" disabled selected>-- Select Class --</option>
+            </select>
           </div>
         </div>
 
@@ -236,21 +278,42 @@
 </div>
 
 <script>
-  document.getElementById("editProfileForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+  const courses = {
+    EED: [
+      "DMET - Dip. in Mechatronics",
+      "DPIC - Dip. in Process Instrumentation & Control",
+      "DEIT - Dip. in Electronics & Information Technology"
+    ],
+    MED: [
+      "DCNC - Dip. in CNC Precision Technology",
+      "DPDM - Dip. in Product Design & Manufacturing",
+      "DMTM - Dip. in Machine Tool Maintenance"
+    ],
+    CID: [
+      "DCBS - Dip. in Cyber Security",
+      "DSWE - Dip. in Software Engineering",
+      "DCMM - Dip. in Creative Multimedia"
+    ]
+  };
 
-    // simple check password match
-    const pass = document.getElementById("password").value;
-    const confirm = document.getElementById("confirm-password").value;
+  function updateCourses() {
+    const deptSelect = document.getElementById("department");
+    const courseSelect = document.getElementById("course");
+    const classSelect = document.getElementById("class");
+    const selectedDept = deptSelect.value;
 
-    if (pass && pass !== confirm) {
-      alert("⚠️ Passwords do not match!");
-      return;
+    courseSelect.innerHTML = '<option value="" disabled selected>-- Select Course --</option>';
+    classSelect.innerHTML = '<option value="" disabled selected>-- Select Class --</option>';
+
+    if (selectedDept && courses[selectedDept]) {
+      courses[selectedDept].forEach(course => {
+        const option = document.createElement("option");
+        option.value = course.split(" ")[0];
+        option.textContent = course;
+        courseSelect.appendChild(option);
+      });
     }
+  }
 
-    alert("✅ Profile updated successfully!");
-    window.location.href = "dashboard.html";
-  });
-</script>
-</body>
-</html>
+  function updateClasses() {
+    const courseSelect = document.getElementById("cou
