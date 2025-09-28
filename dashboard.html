@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Dashboard - GMI</title>
+  <title>GMI Student Portal</title>
+    <link rel="icon" href="img/favicon.png" type="image/png"> 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root{
@@ -24,7 +25,7 @@
       -moz-osx-font-smoothing:grayscale;
     }
 
-    /* NAVBAR: logo left, links right (same animated style as registration) */
+    /* NAVBAR */
     .navbar{
       display:flex;
       align-items:center;
@@ -32,24 +33,20 @@
       padding:18px 48px;
       gap:20px;
       font-weight: bold;
-      /* keep transparent so background shows through (matches layout) */
-      position:relative; /* not absolute so it doesn't overlap content */
+      position:relative;
       z-index:50;
     }
-
     .navbar .logo{
       font-weight:700;
       font-size:1.4rem;
       color:var(--muted);
       letter-spacing:1px;
     }
-
     .nav-links{
       display:flex;
       align-items:center;
       justify-content:flex-end;
     }
-
     .nav-links a{
       color:var(--muted);
       text-decoration:none;
@@ -59,8 +56,6 @@
       transition:color .25s ease;
       white-space:nowrap;
     }
-
-    /* animated underline on hover */
     .nav-links a::after{
       content:"";
       position:absolute;
@@ -74,7 +69,6 @@
     }
     .nav-links a:hover{ color:#fff; }
     .nav-links a:hover::after{ width:100%; }
-
     .nav-links a.contact-button{
       background:var(--contact-bg);
       color:#000 !important;
@@ -90,14 +84,13 @@
       box-shadow: 0 6px 18px rgba(0,0,0,0.35);
     }
 
-    /* Main wrapper to push content below navbar */
+    /* Main wrapper */
     .page {
       max-width:1100px;
       margin: 0 auto;
-      padding: 28px 24px 80px; /* top padding gives breathing room under navbar */
+      padding: 28px 24px 80px;
       box-sizing:border-box;
     }
-
     .page-header{
       text-align:center;
       margin-top:18px;
@@ -120,8 +113,8 @@
       border-radius:14px;
       padding:36px 44px;
       box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+      margin-bottom:24px;
     }
-
     .dashboard-info{ max-width:62%; text-align:left; }
     .dashboard-info h2{
       margin:0 0 10px 0;
@@ -151,7 +144,6 @@
     .dashboard-actions a.btn-primary{ background:var(--btn-accent); color:#fff; }
     .dashboard-actions a.btn-edit{ background:#f59e0b; color:#fff; }
     .dashboard-actions a.btn-logout{ background:#10b981; color:#fff; }
-
     .dashboard-actions a:hover{ transform:translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
 
     /* shield image */
@@ -163,21 +155,103 @@
     }
     .shield-image img:hover{ transform: scale(1.05) rotate(1.5deg); }
 
-    /* responsive */
+    /* Extra Cards Grid */
+    .dashboard-extra{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:24px;
+      margin-top:24px;
+    }
+    /* Make activities card full width */
+    .extra-card.activity-card{
+      grid-column: 1 / -1;
+    }
+
+    .extra-card{
+      text-align:center;
+      padding:24px;
+      border-radius:14px;
+      background:var(--panel);
+      box-shadow:0 6px 18px rgba(0,0,0,0.4);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .extra-card:hover{
+      transform: translateY(-4px);
+      box-shadow:0 10px 24px rgba(0,0,0,0.5);
+    }
+    .extra-card h3{
+      color:var(--accent);
+      margin-top:0;
+      font-size:1.5rem;
+    }
+    .extra-card p, .extra-card a{
+      font-size:1rem;
+      color:#dbe6f4;
+      text-decoration:none;
+    }
+    .extra-card img{
+      max-width:120px;
+      margin:12px auto 0;
+      border-radius:12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .extra-card img:hover{
+      transform: scale(1.08);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    }
+    .extra-card a{
+      display:inline-block;
+      margin-top:10px;
+      color:var(--btn-accent);
+      font-weight:600;
+    }
+    .extra-card a:hover{color:#fff;}
+
+.activities-grid{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  gap:16px;
+  margin-top:16px;
+  justify-items:center; /* center items */
+}
+
+.activity-item img{
+  width:100%;       /* full width of container */
+  max-width:300px;  /* max width */
+  height:200px;     /* fixed height for landscape */
+  object-fit:cover; /* ensures landscape fits nicely */
+  border-radius:12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.activity-item img:hover{
+  transform: scale(1.05);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+}
+
+
+    .activity-item p{
+      margin-top:10px;
+      font-size:1rem;
+      font-weight:600;
+      color:#dbe6f4;
+    }
+
     @media (max-width:900px){
       .dashboard-card{ flex-direction:column; gap:18px; text-align:center; }
       .dashboard-info{ max-width:100%; }
       .nav-links a{ margin-left:18px; font-size:0.98rem; }
       .page-header h1{ font-size:1.9rem; }
+      .dashboard-extra{ grid-template-columns: 1fr; }
     }
-
   </style>
 </head>
 <body>
-  <!-- NAVBAR: logo left + links right (same style as registration) -->
-  <nav class="navbar" role="navigation" aria-label="main navigation">
+  <nav class="navbar">
     <div class="logo">GMI</div>
-    <div class="nav-links" aria-hidden="false">
+    <div class="nav-links">
       <a href="dashboard.html">Dashboard</a>
       <a href="editprofile.html">Edit Profile</a>
       <a href="timetable.html">Timetable</a>
@@ -191,25 +265,80 @@
       <h1>STUDENT PORTAL GMI</h1>
     </header>
 
-    <section class="dashboard-card" aria-labelledby="welcome">
+    <!-- Welcome Card -->
+    <section class="dashboard-card">
       <div class="dashboard-info">
-        <h2 id="welcome">Welcome Back,</h2>
-
-        <div class="info-box" aria-live="polite">
+        <h2>Welcome Back,</h2>
+        <div class="info-box">
           <p><strong>Name:</strong> -</p>
           <p><strong>Student ID:</strong> -</p>
           <p><strong>Class:</strong> -</p>
         </div>
-
         <div class="dashboard-actions">
           <a href="timetable.html" class="btn-primary">📅 View Timetable</a>
           <a href="editprofile.html" class="btn-edit">✏️ Edit Profile</a>
           <a href="index.html" class="btn-logout">🚪 Log Out</a>
         </div>
       </div>
-
-      <div class="shield-image" aria-hidden="true">
+      <div class="shield-image">
         <img src="img/logodash.png" alt="GMI shield logo">
+      </div>
+    </section>
+
+    <!-- Extra Cards -->
+    <section class="dashboard-extra">
+      <!-- Row 1: Attendance & Notification -->
+      <div class="extra-card">
+        <h3>📋 Attendance</h3>
+        <p>Check your attendance records and status.</p>
+        <a href="https://gmi.vialing.com/sp/attendance_coursework">View Attendance</a>
+      </div>
+      <div class="extra-card">
+        <h3>🔔 Notification Centre</h3>
+        <p>No new notifications.</p>
+      </div>
+
+      <!-- Row 2: Learning Hub & Resources Hub -->
+      <div class="extra-card">
+        <h3>📚 E-Learning Materials</h3>
+        <p>Access lecture notes, assignments, and study guides.</p>
+        <a href="http://vlu.gmi.edu.my">Go to Materials</a>
+      </div>
+      <div class="extra-card">
+        <h3>🛠 Resources Hub</h3>
+        <p>Explore useful tools and resources for students.</p>
+        <a href="https://chatgpt.com">Visit Hub</a>
+      </div>
+
+      <!-- Row 3: Activities (full width) -->
+      <div class="extra-card activity-card">
+        <h3>🎯 Activities at GMI</h3>
+        <div class="activities-grid">
+          <div class="activity-item">
+            <img src="img/futsal.jpg" alt="Futsal Tournament">
+            <p>Futsal Revolution Tournament</p>
+          </div>
+          <div class="activity-item">
+            <img src="img/bengkel.jpg" alt="Bengkel Kewangan Islam">
+            <p>Bengkel Kewangan Islam</p>
+          </div>
+          <div class="activity-item">
+            <img src="img/raya.jpg" alt="Raya Celebration">
+            <p>Raya Celebration GMI 2025</p>
+          </div>
+          <div class="activity-item">
+            <img src="img/deanlist.jpg" alt="Dean List Recognition">
+            <p>Dean List Recognition</p>
+          </div>
+          <div class="activity-item">
+            <img src="img/openday.jpg" alt="BMI Cendol Event">
+            <p>Open Day GMI 2025</p>
+          </div>
+          <div class="activity-item">
+            <img src="img/penang.jpg" alt="BMI Cendol Event">
+            <p>Trip to Penang</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
