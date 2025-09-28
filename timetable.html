@@ -62,6 +62,16 @@
         .btn-secondary {
             background-color: #28a745; /* green for save */
         }
+
+        .timetable-image {
+    width: 700px;   /* panjang (boleh adjust) */
+    height: 400px;  /* tinggi (boleh adjust) */
+    object-fit: contain; /* supaya tak jadi stretch pelik */
+    border-radius: 10px;
+    margin-top: 20px;
+   
+}
+
     </style>
     <script>
         function showTimetable() {
@@ -92,11 +102,11 @@
     <div class="navbar">
         <div class="logo">GMI</div>
         <div class="nav-links">
-            <a href="dashboard.html">Main Menu</a>
+            <a href="dashboard.html">Dashboard</a>
             <a href="editprofile.html">Edit Profile</a>
             <a href="timetable.html">Timetable</a>
             <a href="index.html">Log Out</a>
-            <a href="#" class="contact-button">Contact Us</a>
+            <a href="contactus.html" class="contact-button">Contact Us</a>
         </div>
     </div>
     <div class="container">
@@ -105,12 +115,12 @@
             <!-- Dropdown Semester -->
             <select id="semesterSelect">
                 <option value="">-- Select Semester --</option>
-                <option value="Sem1">Semester 1</option>
-                <option value="Sem2">Semester 2</option>
-                <option value="Sem3">Semester 3</option>
-                <option value="Sem4">Semester 4</option>
-                <option value="Sem5">Semester 5</option>
-                <option value="Sem6">Semester 6</option>
+                <option value="Sem1">SEMESTER 1</option>
+                <option value="Sem2">SEMESTER 2</option>
+                <option value="Sem3">SEMESTER 3</option>
+                <option value="Sem4">SEMESTER 4</option>
+                <option value="Sem5">SEMESTER 5</option>
+                <option value="Sem6">SEMESTER 6</option>
             </select>
 
             <!-- Dropdown Class -->
@@ -143,7 +153,7 @@
             <button onclick="showTimetable()">Search</button>
         </div>
         <div class="timetable-content">
-            <img id="timetableImage" src="img/timetable.png" alt="Timetable" class="timetable-image">
+            <img id="timetableImage" src="img/tt2.gif" alt="Timetable" class="timetable-image">
         </div>
         <div class="timetable-buttons">
             <a href="dashboard.html" class="btn btn-primary">MAIN MENU</a>

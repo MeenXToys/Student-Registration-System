@@ -83,7 +83,7 @@
       position: relative;
     }
 
-    .gmi-logo-left {
+     .gmi-logo-left {
       font-size: 2em;
       font-weight: bold;
       color: #ccc;
@@ -110,9 +110,24 @@
       text-decoration: none;
       margin-left: 25px;
       font-size: 1.1em;
+      position: relative;
       transition: color 0.3s;
     }
-    
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #e0e0e0;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+
     .nav-links a.contact-button {
       background-color: #d9d9d9;
       color: black !important;
@@ -121,6 +136,12 @@
       text-decoration: none;
       margin-left: 25px;
       font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .nav-links a.contact-button:hover {
+      background-color: #fff;
+      transform: scale(1.05);
     }
     
     .profile-form {
@@ -182,13 +203,12 @@
   
   <div class="right-section">
     <div class="navbar">
-        <div class="nav-links">
-            <a href="dashboard.html">Main Menu</a>
-            <a href="editprofile.html">Edit Profile</a>
-            <a href="timetable.html">Timetable</a>
-            <a href="index.html">Log Out</a>
-            <a href="#" class="contact-button">Contact Us</a>
-        </div>
+      <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="registration.html">Register</a>
+        <a href="login.html">Log In</a>
+        <a href="#" class="contact-button">Contact Us</a>
+      </div>
     </div>
 
     <div class="profile-form">
@@ -292,9 +312,21 @@
     CID: [
       "DCBS - Dip. in Cyber Security",
       "DSWE - Dip. in Software Engineering",
-      "DCMM - Dip. in Creative Multimedia"
+      "DCRM - Dip. in Creative Multimedia"
     ]
   };
+
+ const classOptions = {
+  DMET: ["DMET1", "DMET2", "DMET3", "DMET4", "DMET5", "DMET6"],
+  DPIC: ["DPIC1", "DPIC2", "DPIC3", "DPIC4", "DPIC5", "DPIC6"],
+  DEIT: ["DEIT1", "DEIT2", "DEIT3", "DEIT4", "DEIT5", "DEIT6"],
+  DCNC: ["DCNC1", "DCNC2", "DCNC3", "DCNC4", "DCNC5", "DCNC6"],
+  DPDM: ["DPDM1", "DPDM2", "DPDM3", "DPDM4", "DPDM5", "DPDM6"],
+  DMTM: ["DMTM1", "DMTM2", "DMTM3", "DMTM4", "DMTM5", "DMTM6"],
+  DCBS: ["DCBS1", "DCBS2", "DCBS3", "DCBS4", "DCBS5", "DCBS6"],
+  DSWE: ["DSWE1", "DSWE2", "DSWE3", "DSWE4", "DSWE5", "DSWE6"],
+  DCMM: ["DCMM1", "DCMM2", "DCMM3", "DCMM4", "DCMM5", "DCMM6"]
+};
 
   function updateCourses() {
     const deptSelect = document.getElementById("department");
@@ -302,13 +334,15 @@
     const classSelect = document.getElementById("class");
     const selectedDept = deptSelect.value;
 
+    // reset course & class
     courseSelect.innerHTML = '<option value="" disabled selected>-- Select Course --</option>';
     classSelect.innerHTML = '<option value="" disabled selected>-- Select Class --</option>';
 
     if (selectedDept && courses[selectedDept]) {
       courses[selectedDept].forEach(course => {
+        const code = course.split(" ")[0]; // ambil code e.g. DCBS
         const option = document.createElement("option");
-        option.value = course.split(" ")[0];
+        option.value = code;
         option.textContent = course;
         courseSelect.appendChild(option);
       });
@@ -316,4 +350,19 @@
   }
 
   function updateClasses() {
-    const courseSelect = document.getElementById("cou
+    const courseSelect = document.getElementById("course");
+    const classSelect = document.getElementById("class");
+    const selectedCourse = courseSelect.value;
+
+    classSelect.innerHTML = '<option value="" disabled selected>-- Select Class --</option>';
+
+    if (selectedCourse && classOptions[selectedCourse]) {
+      classOptions[selectedCourse].forEach(cls => {
+        const option = document.createElement("option");
+        option.value = cls;
+        option.textContent = cls;
+        classSelect.appendChild(option);
+      });
+    }
+  }
+</script>

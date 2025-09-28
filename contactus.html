@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Student Registration System</title>
+  <style>
+    /* ====== GLOBAL ====== */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #0f172a;
+      color: #e2e8f0;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* ====== NAVBAR ====== */
+    header {
+      background-color: #111827;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #1e293b;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #f8fafc;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: #f1f5f9;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    nav a.contact-btn {
+      background: #e2e8f0;
+      color: #000;
+      padding: 8px 20px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    nav a.contact-btn:hover {
+      background: #38bdf8;
+      color: #fff;
+    }
+
+    /* ====== CONTAINER ====== */
+    .container {
+      max-width: 650px;
+      margin: 60px auto;
+      background-color: #1e293b;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #38bdf8;
+      font-size: 26px;
+    }
+
+    /* ====== FORM ====== */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #f1f5f9;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #38bdf8;
+      outline: none;
+      box-shadow: 0 0 6px #38bdf8;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    /* ====== BUTTON ====== */
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(56, 189, 248, 0.4);
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      padding: 15px;
+      background-color: #111827;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* ====== ANIMATION ====== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <h1>GMI Student Registration System</h1>
+    <nav>
+      <a href="index.html">Main Menu</a>
+      <a href="editprofile.html">Edit Profile</a>
+      <a href="timetable.html">Timetable</a>
+      <a href="logout.html">Log Out</a>
+      <a href="contactus.html" class="contact-btn">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- CONTACT FORM -->
+  <div class="container">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <div class="form-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="Enter subject" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+      </div>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 GMI Student Registration System. All rights reserved.
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      alert("✅ Thank you for contacting us! We will get back to you soon.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>

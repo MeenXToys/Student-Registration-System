@@ -13,9 +13,9 @@
       overflow: hidden;
       height: 100vh;
     }
-    
+
     select, input {
-      width: 100%;      
+      width: 100%;
       height: 37px;
       padding: 8px;
       font-size: 16px;
@@ -24,38 +24,36 @@
       box-sizing: border-box;
       background-color: #f8f9fa;
       color: black;
+      transition: all 0.3s ease;
     }
 
-    /* placeholder text color for inputs */
-    input::placeholder {
-      color: grey;
-      opacity: 1;
+    input:focus, select:focus {
+      outline: none;
+      box-shadow: 0 0 8px rgba(255,255,255,0.6);
+      transform: scale(1.02);
     }
 
-    /* style first option like placeholder (grey) */
-    select option[disabled] {
-      color: grey;
-    }
-
-    select option {
-      background-color: #f8f9fa;
-      color: black;
-    }
+    input::placeholder { color: grey; }
+    select option[disabled] { color: grey; }
 
     .container {
       display: flex;
       height: 100%;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
     }
 
+    /* left side */
     .left-section {
       width: 50%;
-      background-image: linear-gradient(rgba(19, 26, 34, 0.745), rgba(19, 26, 34, 0.668)), url('img/login.png');
+      background-image: linear-gradient(rgba(19, 26, 34, 0.75), rgba(19, 26, 34, 0.7)), url('img/login.png');
       background-size: cover;
       background-position: center;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
+      animation: slideInLeft 1.2s ease forwards;
     }
 
     .left-content {
@@ -67,7 +65,7 @@
       transform: translateY(-50%);
       z-index: 1;
     }
-    
+
     .left-content h1 {
       font-size: 3em;
       font-weight: bold;
@@ -75,7 +73,8 @@
       margin: 0;
       white-space: nowrap;
     }
-    
+
+    /* right side */
     .right-section {
       width: 50%;
       background-color: #131a22;
@@ -84,6 +83,7 @@
       align-items: center;
       padding: 20px;
       position: relative;
+      animation: slideInRight 1.2s ease forwards;
     }
 
     .gmi-logo-left {
@@ -113,9 +113,24 @@
       text-decoration: none;
       margin-left: 25px;
       font-size: 1.1em;
+      position: relative;
       transition: color 0.3s;
     }
-    
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #e0e0e0;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+
     .nav-links a.contact-button {
       background-color: #d9d9d9;
       color: black !important;
@@ -124,19 +139,33 @@
       text-decoration: none;
       margin-left: 25px;
       font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
     }
-    
+
+    .nav-links a.contact-button:hover {
+      background-color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* registration form */
     .registration-form {
       width: 90%;
       max-width: 600px;
       margin-top: 80px;
+      padding: 30px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.02);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      backdrop-filter: blur(5px);
+      animation: fadeUp 1.3s ease forwards;
     }
 
     .registration-form h2 {
-      font-size: 1.5em;
+      font-size: 1.8em;
       color: #ccc;
       text-align: center;
       margin-bottom: 30px;
+      letter-spacing: 2px;
     }
 
     .form-row {
@@ -144,13 +173,13 @@
       gap: 20px;
       margin-bottom: 20px;
     }
-    
+
     .form-group {
       flex: 1;
       display: flex;
       flex-direction: column;
     }
-    
+
     .form-group label {
       margin-bottom: 5px;
       font-size: 0.9em;
@@ -160,17 +189,42 @@
       width: 100%;
       padding: 15px;
       border: none;
-      border-radius: 5px;
+      border-radius: 8px;
       background-color: #555;
       color: white;
       font-weight: bold;
       font-size: 1.2em;
       cursor: pointer;
       margin-top: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+      transition: all 0.3s ease;
     }
-    
+
     .register-button:hover {
       background-color: #777;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.6);
+    }
+
+    /* animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
     }
   </style>
 </head>
@@ -195,50 +249,46 @@
 
     <div class="registration-form">
       <h2>REGISTERATION</h2>
-
-      <!-- IMPORTANT: added id="registerForm" so JS can attach handler -->
       <form id="registerForm">
         <!-- Row 1 -->
         <div class="form-row">
           <div class="form-group">
             <label for="email">E-Mail:</label>
-            <input type="email" id="email" name="email" placeholder="example@email.com" required>
+            <input type="email" id="email" placeholder="example@email.com" required>
           </div>
           <div class="form-group">
             <label for="password">Password:</label>
-            <input type="password" id="password" name="password" placeholder="Enter password" required>
+            <input type="password" id="password" placeholder="Enter password" required>
           </div>
         </div>
-
         <!-- Row 2 -->
         <div class="form-row">
           <div class="form-group">
             <label for="student-id">Student ID:</label>
-            <input type="text" id="student-id" name="student-id" placeholder="Enter student ID" required>
+            <input type="text" id="student-id" placeholder="Enter student ID" required>
           </div>
           <div class="form-group">
             <label for="semester">Semester</label>
-            <select id="semester" name="semester" required>
+            <select id="semester" required>
               <option value="" disabled selected>-- Select Semester --</option>
-              <option value="1">Semester 1</option>
-              <option value="2">Semester 2</option>
-              <option value="3">Semester 3</option>
-              <option value="4">Semester 4</option>
-              <option value="5">Semester 5</option>
-              <option value="6">Semester 6</option>
+              <option>Semester 1</option>
+              <option>Semester 2</option>
+              <option>Semester 3</option>
+              <option>Semester 4</option>
+              <option>Semester 5</option>
+              <option>Semester 6</option>
             </select>
           </div>
         </div>
-
         <!-- Row 3 -->
         <div class="form-row">
           <div class="form-group">
             <label for="name">Name:</label>
-            <input type="text" id="name" name="name" placeholder="Enter full name" required>
+            <input type="text" id="name" placeholder="Enter full name" required>
           </div>
           <div class="form-group">
             <label for="department">Department:</label>
-            <select id="department" name="department" onchange="updateCourses()" required>
+            <select id="department" onchange="updateCourses()" required>
               <option value="" disabled selected>-- Select Department --</option>
               <option value="EED">EED – Electrical Engineering Dept.</option>
               <option value="MED">MED – Mechanical Engineering Dept.</option>
@@ -246,35 +296,32 @@
             </select>
           </div>
         </div>
-
         <!-- Row 4 -->
         <div class="form-row">
           <div class="form-group">
             <label for="ic">IC Number:</label>
-            <input type="text" id="ic" name="ic" placeholder="with dash '-' " required>
+            <input type="text" id="ic" placeholder="with dash '-' " required>
           </div>
           <div class="form-group">
             <label for="course">Course:</label>
-            <select id="course" name="course" onchange="updateClasses()" required>
+            <select id="course" onchange="updateClasses()" required>
               <option value="" disabled selected>-- Select Course --</option>
             </select>
           </div>
         </div>
-
         <!-- Row 5 -->
         <div class="form-row">
           <div class="form-group">
             <label for="phone">Phone Number:</label>
-            <input type="tel" id="phone" name="phone" placeholder="e.g. 012-3456789" required>
+            <input type="tel" id="phone" placeholder="e.g. 012-3456789" required>
           </div>
           <div class="form-group">
             <label for="class">Class:</label>
-            <select id="class" name="class" required>
+            <select id="class" required>
               <option value="" disabled selected>-- Select Class --</option>
             </select>
           </div>
         </div>
-
         <button type="submit" class="register-button">REGISTER</button>
       </form>
     </div>
@@ -283,83 +330,46 @@
 
 <script>
   const courses = {
-    EED: [
-      "DMET - Dip. in Mechatronics",
-      "DPIC - Dip. in Process Instrumentation & Control",
-      "DEIT - Dip. in Electronics & Information Technology"
-    ],
-    MED: [
-      "DCNC - Dip. in CNC Precision Technology",
-      "DPDM - Dip. in Product Design & Manufacturing",
-      "DMTM - Dip. in Machine Tool Maintenance"
-    ],
-    CID: [
-      "DCBS - Dip. in Cyber Security",
-      "DSWE - Dip. in Software Engineering",
-      "DCMM - Dip. in Creative Multimedia"
-    ]
+    EED: ["DMET - Dip. in Mechatronics","DPIC - Dip. in Process Instrumentation & Control","DEIT - Dip. in Electronics & IT"],
+    MED: ["DCNC - Dip. in CNC Precision Technology","DPDM - Dip. in Product Design & Manufacturing","DMTM - Dip. in Machine Tool Maintenance"],
+    CID: ["DCBS - Dip. in Cyber Security","DSWE - Dip. in Software Engineering","DCRM - Dip. in Creative Multimedia"]
   };
 
   function updateCourses() {
-    const deptSelect = document.getElementById("department");
+    const dept = document.getElementById("department").value;
     const courseSelect = document.getElementById("course");
     const classSelect = document.getElementById("class");
-    const selectedDept = deptSelect.value;
-
-    courseSelect.innerHTML = '<option value="" disabled selected>-- Select Course --</option>';
-    classSelect.innerHTML = '<option value="" disabled selected>-- Select Class --</option>';
-
-    if (selectedDept && courses[selectedDept]) {
-      courses[selectedDept].forEach(course => {
-        const option = document.createElement("option");
-        option.value = course.split(" ")[0]; // "DMET", "DCBS", etc.
-        option.textContent = course;        // "DMET - Dip. in Mechatronics"
-        courseSelect.appendChild(option);
+    courseSelect.innerHTML = '<option disabled selected>-- Select Course --</option>';
+    classSelect.innerHTML = '<option disabled selected>-- Select Class --</option>';
+    if (courses[dept]) {
+      courses[dept].forEach(c => {
+        let opt = document.createElement("option");
+        opt.value = c.split(" ")[0];
+        opt.textContent = c;
+        courseSelect.appendChild(opt);
       });
     }
   }
 
   function updateClasses() {
-    const courseSelect = document.getElementById("course");
+    const course = document.getElementById("course").value;
     const classSelect = document.getElementById("class");
-    const selectedCourse = courseSelect.value;
-
-    classSelect.innerHTML = '<option value="" disabled selected>-- Select Class --</option>';
-
-    if (selectedCourse) {
-      for (let i = 1; i <= 4; i++) {
-        const option = document.createElement("option");
-        option.value = `${selectedCourse}-${i}`;
-        option.textContent = `${selectedCourse}-${i}`;
-        classSelect.appendChild(option);
+    classSelect.innerHTML = '<option disabled selected>-- Select Class --</option>';
+    if (course) {
+      for (let i=1;i<=6;i++) {
+        let opt = document.createElement("option");
+        opt.value = `${course}${i}`;
+        opt.textContent = `${course}${i}`;
+        classSelect.appendChild(opt);
       }
     }
   }
 
-  // Attach submit handler (uses the existing form structure & design)
-  (function attachFormHandler() {
-    const form = document.getElementById("registerForm");
-    if (!form) return; // defensive
-    
-    form.addEventListener("submit", function(e) {
-      e.preventDefault();
-
-      // check all required inputs/selects inside the form
-      const elements = Array.from(form.querySelectorAll("input[required], select[required]"));
-      for (const el of elements) {
-        const val = (el.value || "").toString().trim();
-        if (!val) {
-          alert("⚠️ Please complete all fields!");
-          el.focus();
-          return;
-        }
-      }
-
-      // all filled → success popup then redirect
-      alert("✅ You have successfully registered! Please proceed to login.");
-      window.location.href = "login.html";
-    });
-  })();
+  document.getElementById("registerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("✅ You have successfully registered! Please proceed to login.");
+    window.location.href = "login.html";
+  });
 </script>
 </body>
 </html>

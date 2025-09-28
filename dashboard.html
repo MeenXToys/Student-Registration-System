@@ -1,68 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - GMI</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .dashboard-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 100px;
-        }
-        .dashboard-info {
-            text-align: left;
-        }
-        .dashboard-info h1 {
-            font-size: 3em;
-        }
-        .dashboard-info p {
-            font-size: 1.5em;
-            margin: 10px 0;
-        }
-        .dashboard-buttons {
-            margin-top: 30px;
-        }
-        .dashboard-buttons a {
-            margin-right: 20px;
-        }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard - GMI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#131a22;
+      --panel:#27364a;
+      --muted:#e0e0e0;
+      --accent:#38bdf8;
+      --btn-accent:#3b82f6;
+      --contact-bg:#d9d9d9;
+    }
 
-        .shield-image img {
-            transform: translateX(90px); /* geser 30px ke kanan */
-}
+    html,body{height:100%;margin:0;}
+    body{
+      font-family:'Poppins', Arial, sans-serif;
+      background:var(--bg);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
 
-    </style>
+    /* NAVBAR: logo left, links right (same animated style as registration) */
+    .navbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 48px;
+      gap:20px;
+      font-weight: bold;
+      /* keep transparent so background shows through (matches layout) */
+      position:relative; /* not absolute so it doesn't overlap content */
+      z-index:50;
+    }
+
+    .navbar .logo{
+      font-weight:700;
+      font-size:1.4rem;
+      color:var(--muted);
+      letter-spacing:1px;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+    }
+
+    .nav-links a{
+      color:var(--muted);
+      text-decoration:none;
+      margin-left:28px;
+      font-size:1.02rem;
+      position:relative;
+      transition:color .25s ease;
+      white-space:nowrap;
+    }
+
+    /* animated underline on hover */
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0%;
+      height:2px;
+      background:var(--muted);
+      transition:width .25s ease;
+      border-radius:2px;
+    }
+    .nav-links a:hover{ color:#fff; }
+    .nav-links a:hover::after{ width:100%; }
+
+    .nav-links a.contact-button{
+      background:var(--contact-bg);
+      color:#000 !important;
+      padding:10px 22px;
+      border-radius:999px;
+      margin-left:34px;
+      font-weight:700;
+      transition:transform .15s ease, box-shadow .15s ease;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
+    .nav-links a.contact-button:hover{
+      transform:scale(1.04);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    /* Main wrapper to push content below navbar */
+    .page {
+      max-width:1100px;
+      margin: 0 auto;
+      padding: 28px 24px 80px; /* top padding gives breathing room under navbar */
+      box-sizing:border-box;
+    }
+
+    .page-header{
+      text-align:center;
+      margin-top:18px;
+      margin-bottom:28px;
+    }
+    .page-header h1{
+      margin:0;
+      font-size:2.4rem;
+      letter-spacing:2px;
+      color:#e6eef8;
+    }
+
+    /* Dashboard card */
+    .dashboard-card{
+      display:flex;
+      gap:30px;
+      align-items:center;
+      justify-content:space-between;
+      background:var(--panel);
+      border-radius:14px;
+      padding:36px 44px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+    }
+
+    .dashboard-info{ max-width:62%; text-align:left; }
+    .dashboard-info h2{
+      margin:0 0 10px 0;
+      color:var(--accent);
+      font-size:1.9rem;
+    }
+    .info-box{
+      background:#1e293b;
+      padding:18px 20px;
+      border-radius:10px;
+      color:#e6eef8;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .info-box p{ margin:8px 0; color:#dbe6f4; font-size:1rem; }
+
+    .dashboard-actions{ margin-top:18px; }
+    .dashboard-actions a{
+      display:inline-block;
+      text-decoration:none;
+      padding:10px 20px;
+      border-radius:999px;
+      font-weight:600;
+      margin-right:12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .dashboard-actions a.btn-primary{ background:var(--btn-accent); color:#fff; }
+    .dashboard-actions a.btn-edit{ background:#f59e0b; color:#fff; }
+    .dashboard-actions a.btn-logout{ background:#10b981; color:#fff; }
+
+    .dashboard-actions a:hover{ transform:translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+
+    /* shield image */
+    .shield-image img{
+      width:260px;
+      display:block;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.45));
+      transition: transform .35s ease;
+    }
+    .shield-image img:hover{ transform: scale(1.05) rotate(1.5deg); }
+
+    /* responsive */
+    @media (max-width:900px){
+      .dashboard-card{ flex-direction:column; gap:18px; text-align:center; }
+      .dashboard-info{ max-width:100%; }
+      .nav-links a{ margin-left:18px; font-size:0.98rem; }
+      .page-header h1{ font-size:1.9rem; }
+    }
+
+  </style>
 </head>
 <body>
-    <div class="navbar">
-        <div class="logo">GMI</div>
-        <div class="nav-links">
-            <a href="dashboard.html">Main Menu</a>
-            <a href="editprofile.html">Edit Profile</a>
-            <a href="timetable.html">Timetable</a>
-            <a href="index.html">Log Out</a>
-            <a href="#" class="contact-button">Contact Us</a>
-        </div>
+  <!-- NAVBAR: logo left + links right (same style as registration) -->
+  <nav class="navbar" role="navigation" aria-label="main navigation">
+    <div class="logo">GMI</div>
+    <div class="nav-links" aria-hidden="false">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="editprofile.html">Edit Profile</a>
+      <a href="timetable.html">Timetable</a>
+      <a href="index.html">Log Out</a>
+      <a href="#" class="contact-button">Contact Us</a>
     </div>
-    <div class="container">
-        <h1>STUDENT REGISTRATION SYSTEM</h1>
-        <div class="dashboard-container">
-            <div class="dashboard-info">
-                <h2>Welcome Back,</h2>
-                <p>Name</p>
-                <p>Student ID</p>
-                <p>Class</p>
-                <div class="dashboard-buttons">
-                    <a href="timetable.html" class="btn btn-primary">View TimeTable</a>
-                    <a href="index.html" class="btn btn-secondary">Log Out</a>
-                </div>
-            </div>
-            <div class="shield-image">
-                <img src="img/logodash.png" alt="Secure Shield" style="width: 250px;">
-            </div>
+  </nav>
+
+  <main class="page">
+    <header class="page-header">
+      <h1>STUDENT PORTAL GMI</h1>
+    </header>
+
+    <section class="dashboard-card" aria-labelledby="welcome">
+      <div class="dashboard-info">
+        <h2 id="welcome">Welcome Back,</h2>
+
+        <div class="info-box" aria-live="polite">
+          <p><strong>Name:</strong> -</p>
+          <p><strong>Student ID:</strong> -</p>
+          <p><strong>Class:</strong> -</p>
         </div>
-    </div>
+
+        <div class="dashboard-actions">
+          <a href="timetable.html" class="btn-primary">📅 View Timetable</a>
+          <a href="editprofile.html" class="btn-edit">✏️ Edit Profile</a>
+          <a href="index.html" class="btn-logout">🚪 Log Out</a>
+        </div>
+      </div>
+
+      <div class="shield-image" aria-hidden="true">
+        <img src="img/logodash.png" alt="GMI shield logo">
+      </div>
+    </section>
+  </main>
 </body>
 </html>

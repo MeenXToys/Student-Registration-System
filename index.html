@@ -1,108 +1,310 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GMI Student Registration System</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            background-image: linear-gradient(rgba(19, 26, 34, 0.745), rgba(19, 26, 34, 0.668)), url('img/indexgmi.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-        .hero {
-            height: 80vh;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 50px;
-        }
-        .hero-text {
-            text-align: left;
-            max-width: 600px;
-            margin-top: -150px; /* dari -40px ke -80px untuk naikkan lebih tinggi */
-            line-height: 1.2; /* rapatkan spacing antara baris tajuk */
-        }
-        .hero-text h1 {
-            font-size: 4em;
-        }
-        .hero-text p {
-            font-size: 1.5em;
-        }
-        .hero-buttons {
-            margin-top: 20px;
-            margin-top: 50px;
-        }
-        .info-section {
-            background-color: #131a22;
-            padding: 50px;
-            text-align: center;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMI Student Registration System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background: #131a22;
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+      scroll-behavior: smooth;
+    }
+
+    /* Logo */
+    .gmi-logo-left {
+      font-size: 2em;
+      font-weight: bold;
+      color: #ccc;
+      position: absolute;
+      top: 20px;
+      left: 50px;
+      z-index: 2;
+      letter-spacing: 2px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      width: 100%;
+      position: absolute;
+      font-weight: bold;
+      top: 29px;
+      right: 63px;
+      z-index: 10;
+    }
+
+    .nav-links a {
+      color: #e0e0e0;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 1.1em;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: white;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-links a.contact-button{
+      background:var(--contact-bg);
+      color:#000 !important;
+      padding:10px 22px;
+      border-radius:999px;
+      margin-left:34px;
+      font-weight:700;
+      transition:transform .15s ease, box-shadow .15s ease;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
+    .nav-links a.contact-button:hover{
+      transform:scale(1.04);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    /* Hero */
+    .hero {
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(rgba(19,26,34,0.85), rgba(19,26,34,0.85)), 
+                  url('img/indexgmi.png') no-repeat center/cover;
+    }
+
+    .hero h1 {
+      font-size: 3.5em;
+      margin-bottom: 10px;
+      color: #fff;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+      animation: fadeInDown 1s ease;
+    }
+
+    .hero p {
+      font-size: 1.3em;
+      color: #cbd5e1;
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .hero-buttons {
+      margin-top: 35px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1.1em;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      box-shadow: 0 6px 20px rgba(59,130,246,0.5);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(135deg, #059669, #047857);
+      box-shadow: 0 6px 20px rgba(16,185,129,0.5);
+    }
+
+    /* Section */
+    section {
+      margin: 50px auto;
+      margin-bottom: auto;
+      max-width: 1150px;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    section h2 {
+      font-size: 2.5em;
+      margin-bottom: 0px;
+      color: #00aaff;
+      position: relative;
+      display: inline-block;
+    }
+
+    section h2::after {
+      content: "";
+      width: 70px;
+      height: 3px;
+      background: #00aaff;
+      display: block;
+      margin: 10px auto;
+      border-radius: 3px;
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #1c2633;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      transition: 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards;
+    }
+
+    .card i {
+      font-size: 45px;
+      color: #00aaff;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      font-size: 1.4em;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 1em;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.04);
+      box-shadow: 0 10px 25px rgba(0, 123, 255, 0.5);
+    }
+
+    /* Footer */
+    footer {
+      background: #1b2430;
+      text-align: center;
+      padding: 25px;
+      font-size: 0.95em;
+      color: #aaa;
+       margin-top: 90px;
+    }
+    footer span {
+      color: #00aaff;
+      font-weight: bold;
+    }
+
+    footer a {
+      color: #00aaff;
+      text-decoration: none;
+      margin-left: 8px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% {opacity: 0; transform: translateY(30px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fadeInDown {
+      0% {opacity: 0; transform: translateY(-30px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+
+    :root {
+  --contact-bg: white; /* Choose any color you like */
+}
+
+  </style>
 </head>
 <body>
-    <div class="navbar">
-        <div class="logo">GMI</div>
-        <div class="nav-links">
-            <a href="#">Main Menu</a>
-            <a href="registration.html">Register</a>
-            <a href="login.html">Log In</a>
-            <a href="#" class="contact-button">Contact Us</a>
-        </div>
-    </div>
-    <div class="hero">
-        <div class="hero-text">
-            <h1>STUDENT REGISTRATION SYSTEM</h1>
-            <p>Register online in minutes. Secure, fast and paperless !</p>
-            <div class="hero-buttons">
-                <a href="registration.html" class="btn btn-primary">Register Now</a>
-                <a href="login.html" class="btn btn-secondary">Log In</a>
-            </div>
-        </div>
-        <div class="callout">
-            <div style="background-color: #3b82f6; color: white; padding: 20px; border-radius: 10px; text-align: left; max-width: 300px;">
-                <h3>Get Started Today.</h3>
-                <p>Save time and register online in just a few clicks!</p>
-            </div>
-        </div>
-    </div>
 
-    <div class="info-section">
-        <h2>Features</h2>
-        <div class="features">
-            <div class="feature-box">
-                <img src="https://via.placeholder.com/30" alt="Easy Enrollment Icon" style="filter: invert(1);">
-                <h3>Easy Enrollment</h3>
-                <p>Fill out forms online any time.</p>
-            </div>
-            <div class="feature-box">
-                <img src="https://via.placeholder.com/30" alt="Secure Data Icon" style="filter: invert(1);">
-                <h3>Secure Data</h3>
-                <p>Protects student's info with encryption.</p>
-            </div>
-            <div class="feature-box">
-                <img src="https://via.placeholder.com/30" alt="Track Applications Icon" style="filter: invert(1);">
-                <h3>Track Applications</h3>
-                <p>Check your registration status instantly.</p>
-            </div>
-        </div>
-        <h2>How It Works</h2>
-        <div class="how-it-works">
-            <div class="step-box">
-                <img src="https://via.placeholder.com/30" alt="Create Account Icon" style="filter: invert(1);">
-                <h3>Create or Log into accounts</h3>
-            </div>
-            <div class="step-box">
-                <img src="https://via.placeholder.com/30" alt="Fill Forms Icon" style="filter: invert(1);">
-                <h3>Fill in registration forms.</h3>
-            </div>
-            <div class="step-box">
-                <img src="https://via.placeholder.com/30" alt="Confirm Approval Icon" style="filter: invert(1);">
-                <h3>Confirm and get approval.</h3>
-            </div>
-        </div>
+
+  <div class="gmi-logo-left">GMI</div>
+  
+  <div class="navbar">
+    <div class="nav-links">
+      <a href="index.html">Main Menu</a>
+      <a href="registration.html">Register</a>
+      <a href="login.html">Log In</a>
+      <a href="contactus.html" class="contact-button">Contact Us</a>
     </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>STUDENT REGISTRATION SYSTEM</h1>
+    <p>Register online in minutes. Secure, fast and paperless!</p>
+    <div class="hero-buttons">
+      <a href="registration.html" class="btn btn-primary"><i class="fa fa-user-plus"></i> Register Now</a>
+      <a href="login.html" class="btn btn-secondary"><i class="fa fa-sign-in-alt"></i> Log In</a>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section>
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card"><i class="fa fa-file-signature"></i><h3>Easy Enrollment</h3><p>Fill out forms online anytime, anywhere.</p></div>
+      <div class="card"><i class="fa fa-lock"></i><h3>Secure Data</h3><p>Protects student's info with advanced encryption.</p></div>
+      <div class="card"><i class="fa fa-chart-line"></i><h3>Track Applications</h3><p>Check your registration status instantly.</p></div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section>
+    <h2>How It Works</h2>
+    <div class="grid">
+      <div class="card"><i class="fa fa-user"></i><h3>Create or Log In</h3><p>Sign up or log in to access the system.</p></div>
+      <div class="card"><i class="fa fa-clipboard-list"></i><h3>Fill in Registration Forms</h3><p>Complete your student details securely.</p></div>
+      <div class="card"><i class="fa fa-check-circle"></i><h3>Confirm and Get Approval</h3><p>Submit and wait for confirmation.</p></div>
+    </div>
+  </section>
+
+
+  
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 <span>GMI Student Registration System</span>. All Rights Reserved. | 
+    <a href="contactus.html">Contact Us</a>
+  </footer>
 </body>
 </html>

@@ -1,187 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GMI Student Registration System</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            color: #ccc;
-            background-color: #121212;
-            overflow: hidden;
-            height: 100vh;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMI Student Registration System</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      color: #ccc;
+      background-color: #121212;
+      overflow: hidden;
+      height: 100vh;
+    }
 
-        .container {
-            display: flex;
-            height: 100%;
-        }
+    .container {
+      display: flex;
+      height: 100%;
+    }
 
-        /* Left section with the background image and text */
-        .left-section {
-            width: 50%;
-            background-image: linear-gradient(rgba(19, 26, 34, 0.745), rgba(19, 26, 34, 0.668)), url('img/login.png');
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
+    /* Left section with background image + text */
+    .left-section {
+      width: 50%;
+      background-image: linear-gradient(rgba(19, 26, 34, 0.8), rgba(19, 26, 34, 0.7)), url('img/login.png');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 40px;
+    }
 
-        .left-content {
-            color: white;
-            text-align: left;
-            position: absolute;
-            top: 50%;
-            left: 50px;
-            transform: translateY(-50%);
-            z-index: 1;
-        }
-        
-        .left-content h1 {
-            font-size: 3em;
-            font-weight: bold;
-            line-height: 1.2;
-            margin: 0;
-            white-space: nowrap;
-        }
+    .left-content {
+      color: white;
+      text-align: left;
+      max-width: 450px;
+      position: relative;
+      animation: fadeInLeft 1s ease;
+    }
+
+    .left-content h1 {
+      font-size: 3.2em;
+      font-weight: bold;
+      line-height: 1.2;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+   
+
+    /* Right section with form */
+    .right-section {
+      width: 50%;
+      background-color: #131a22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+    }
 
         .gmi-logo-left {
-            font-size: 2em;
-            font-weight: bold;
-            color: #ccc;
-            position: absolute;
-            top: 20px;
-            left: 50px;
-            z-index: 2;
-        }
-        
-        /* Right section with the login form */
-        .right-section {
-            width: 50%;
-            background-color: #131a22;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            position: relative;
-        }
+      font-size: 2em;
+      font-weight: bold;
+      color: #ccc;
+      position: absolute;
+      top: 20px;
+      left: 50px;
+      z-index: 2;
+    }
 
-        .navbar {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            width: 100%;
-            position: absolute;
-            font-weight: bold;
-            top: 29px;
-            right: 63px;
-            z-index: 10;
-        }
+    .navbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      width: 100%;
+      position: absolute;
+      font-weight: bold;
+      top: 29px;
+      right: 63px;
+      z-index: 10;
+    }
 
-        .nav-links a {
-            color: #e0e0e0;
-        text-decoration: none;
-        margin-left: 25px;
-        font-size: 1.1em;
-        transition: color 0.3s;
-        }
-        
-        .nav-links a.contact-button {
-            background-color: #d9d9d9;
-    color: black !important; /* paksa tulisan jadi hitam */
-    padding: 10px 20px;
-    border-radius: 50px;
-    text-decoration: none;
-    margin-left: 25px;
-    font-weight: bold;
-        }
+    .nav-links a {
+      color: #e0e0e0;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 1.1em;
+      position: relative;
+      transition: color 0.3s;
+    }
 
-        /* The login form styling */
-        .login-form {
-            width: 80%;
-            max-width: 400px;
-            background: transparent;
-            padding: 20px;
-            text-align: center;
-        }
-        
-        .login-form h2 {
-            font-size: 1.5em;
-            color: #ccc;
-            margin-bottom: 30px;
-            text-transform: uppercase;
-        }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #e0e0e0;
+      transition: width 0.3s;
+    }
 
-        .login-form input {
-            width: 100%;
-            padding: 15px;
-            margin-bottom: 20px;
-            border: none;
-            border-radius: 5px;
-            background-color: #e0e0e0;
-            color: black;
-            font-size: 1em;
-            box-sizing: border-box;
-        }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
 
-        .login-form input::placeholder {
-            color: #777;
-        }
+    .nav-links a.contact-button {
+      background-color: #d9d9d9;
+      color: black !important;
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
 
-        .login-form button {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 5px;
-            background-color: #555;
-            color: white;
-            font-size: 1.2em;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-        
-        .login-form a {
-            color: #ccc;
-            text-decoration: none;
-            margin-top: 15px;
-            display: block;
-            text-align: center;
-        }
-    </style>
+    .nav-links a.contact-button:hover {
+      background-color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* Login form */
+    .login-form {
+      width: 100%;
+      max-width: 420px;
+      background: #1c2734;
+      border-radius: 10px;
+      padding: 35px 30px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+      animation: fadeInUp 1s ease;
+    }
+
+    .login-form h2 {
+      font-size: 1.8em;
+      color: #fff;
+      margin-bottom: 25px;
+      letter-spacing: 2px;
+    }
+
+    .login-form input {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 6px;
+      background-color: #e0e0e0;
+      color: black;
+      font-size: 1em;
+      box-sizing: border-box;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .login-form input:focus {
+      outline: none;
+      box-shadow: 0 0 8px #3b82f6;
+    }
+
+    .login-form button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 6px;
+      background-color: #3b82f6;
+      color: white;
+      font-size: 1.1em;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .login-form button:hover {
+      background-color: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    .login-form a {
+      color: #bbb;
+      text-decoration: none;
+      margin-top: 15px;
+      display: block;
+      font-size: 0.9em;
+    }
+
+    .login-form a:hover {
+      color: #ffcc00;
+    }
+
+    .register-link {
+      margin-top: 12px;
+      font-size: 0.95em;
+      color: #ccc;
+    }
+
+    .register-link a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-weight: bold;
+      margin-left: 5px;
+    }
+
+    .register-link a:hover {
+      color: #ffcc00;
+    }
+
+    /* Animations */
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="left-section">
-            <div class="gmi-logo-left">GMI</div>
-            <div class="left-content">
-                <h1>STUDENT<br>REGISTRATION<br>SYSTEM</h1>
-            </div>
-        </div>
-        
-        <div class="right-section">
-            <div class="navbar">
-                <div class="nav-links">
-                    <a href="index.html">Main Menu</a>
-                    <a href="registration.html">Register</a>
-                    <a href="login.html">Log In</a>
-                    <a href="#" class="contact-button">Contact Us</a>
-                </div>
-            </div>
-            <div class="login-form">
-                <h2>LOG IN</h2>
-                <form action="dashboard.html">
-                    <input type="text" placeholder="username" required>
-                    <input type="password" placeholder="password" required>
-                    <button type="submit">Proceed</button>
-                </form>
-                <a href="#">forgot password?</a>
-            </div>
-        </div>
+  <div class="container">
+    <!-- Left Section -->
+    <div class="left-section">
+      <div class="gmi-logo-left">GMI</div>
+      <div class="left-content">
+        <h1>STUDENT<br>REGISTRATION<br>SYSTEM</h1>
+      </div>
     </div>
+
+    <!-- Right Section -->
+    <div class="right-section">
+      <div class="navbar">
+        <div class="nav-links">
+          <a href="index.html">Main Menu</a>
+          <a href="registration.html">Register</a>
+          <a href="login.html">Log In</a>
+          <a href="#" class="contact-button">Contact Us</a>
+        </div>
+      </div>
+
+      <div class="login-form">
+        <h2>LOG IN</h2>
+        <form action="dashboard.html">
+          <input type="text" placeholder="Username" required>
+          <input type="password" placeholder="Password" required>
+          <button type="submit">Proceed</button>
+        </form>
+        <a href="#">Forgot password?</a>
+        <div class="register-link">
+          Don’t have an account yet? <a href="registration.html">Register now</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
